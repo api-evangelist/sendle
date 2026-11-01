@@ -1,4 +1,4 @@
-# Sendle (sendle)
+# Sendle
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,186 +64,170 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Sendle is a 100%-carbon-neutral parcel shipping service built for small businesses,
-offering door-to-door delivery in Australia, the United States, and Canada plus
-international shipping from AU and US to ~180 countries. The Sendle API exposes
-quoting, order creation, label retrieval, tracking, USPS SCAN-Form shipping
-manifests, and per-parcel tracking webhooks via HTTP Basic Authentication.
+> **Acquired or rebranded.** This company was acquired, merged or renamed. Its API, if it still exists, is offered under another name. This profile is kept as a historical record and is not maintained or rated.
 
-**APIs.json:** [https://raw.githubusercontent.com/api-evangelist/sendle/refs/heads/main/apis.yml](https://raw.githubusercontent.com/api-evangelist/sendle/refs/heads/main/apis.yml)
+Sendle is a parcel delivery service built for small businesses, best known for 100%-carbon-neutral
+door-to-door shipping in Australia, the United States and Canada. The original operator, Sendle Pty
+Ltd, ceased trading in January 2026 and entered liquidation, and its API host, developer hub, sandbox
+and status page were withdrawn from DNS. In July 2026 McKenna Worldwide Services, an Australian
+logistics company with Quantium Solutions heritage, bought the Sendle brand, domain names and
+trademarks from the liquidators (not the company or its debts) and relaunched it, debuting the new
+Sendle at Online Retailer in Sydney on 22-23 July with operations expected by September 2026; Quantium
+Solutions handles the deliveries behind the customer-facing brand. As of 3 October 2026
+www.sendle.com answers again, but api.sendle.com and developers.sendle.com still do not resolve, so no
+API from the relaunched Sendle has been confirmed. The five OpenAPI definitions in this repository
+describe the original operator's API (quoting, orders, labels, tracking, USPS SCAN-Form manifests and
+tracking webhooks over HTTP Basic Authentication) and are kept as the record of that contract.
 
-## Scope
+**Areas:** Shipping · Logistics · Last Mile Delivery · Parcel · E-Commerce · Carbon Neutral · Small Business · Australia · United States · Canada
 
-- **Access:** 3rd-Party
+## Sendle on APIs.io (historical record)
 
-## Tags
+Everything profiled for Sendle is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/sendle/](https://apis.io/providers/sendle/)** — or go straight to one of the APIs or properties below.
 
-- Shipping
-- Logistics
-- Last Mile
-- Parcels
-- E-commerce
-- Carbon Neutral
-- Small Business
-- Australia
-- United States
-- Canada
+### APIs (5)
 
-## APIs
+- [Sendle Orders API](https://apis.io/apis/sendle/sendle-orders-api/) — Create, view, cancel, and return parcel orders. Supports domestic AU / US / CA orders plus international from AU and US (DAP and DDP Price Guaranteed) and…
+- [Sendle Products & Quoting API](https://apis.io/apis/sendle/sendle-products-api/) — Get one quote per shipping product for a given route. GET /products handles domestic and DAP international; POST /products adds DDP Price Guaranteed (duties…
+- [Sendle Tracking API](https://apis.io/apis/sendle/sendle-tracking-api/) — Retrieve all tracking events for a parcel by Sendle reference, or subscribe a parcel to webhook tracking updates. Webhooks deliver per-event JSON payloads…
+- [Sendle Shipping Manifests API](https://apis.io/apis/sendle/sendle-manifests-api/) — Create, list, download (PDF), and inspect USPS SCAN Form shipping manifests so a driver can pick up many US Domestic Sendle orders with a single barcode…
+- [Sendle Utility API](https://apis.io/apis/sendle/sendle-utility-api/) — Connectivity and credential testing
 
-### Sendle Orders API
+### Published properties
 
-Create, view, cancel, and return parcel orders. Supports domestic AU / US / CA
-orders plus international from AU and US (DAP and DDP Price Guaranteed) and from
-CA to US. Returns label URLs, tracking URL, full price + tax breakdown, scheduling,
-and route metadata. Idempotency-Key header is supported for safe retries.
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-- **Human URL:** [https://developers.sendle.com/reference/createorder](https://developers.sendle.com/reference/createorder)
-- **Base URL:** `https://api.sendle.com/api`
+#### AsyncAPI (1)
 
-#### Tags
+Event-driven and webhook contracts.
 
-- Orders
-- Shipping
-- Labels
+- [Sendle Tracking Webhooks](https://apis.io/asyncapis/sendle/sendle-tracking-asyncapi/)
 
-#### Properties
+#### Event channels (1)
 
-- [Documentation](https://developers.sendle.com/reference/createorder)
-- [Documentation](https://developers.sendle.com/reference/vieworder)
-- [Documentation](https://developers.sendle.com/reference/cancelorder)
-- [Documentation](https://developers.sendle.com/reference/returnorder)
-- [OpenAPI](openapi/sendle-orders-api-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/sendle-orders-api.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/sendle-orders-api.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-- [JSON Schema](json-schema/sendle-order-schema.json) — [JSON Schema](https://json-schema.org/specification)
-- [JSON-LD](json-ld/sendle-context.jsonld) — [JSON-LD](https://www.w3.org/TR/json-ld11/)
+Individual events and webhooks the provider emits.
 
-### Sendle Products & Quoting API
+- [/sendle-webhook](https://apis.io/channels/sendle/sendle-webhook/)
 
-Get one quote per shipping product for a given route. GET /products handles
-domestic and DAP international; POST /products adds DDP Price Guaranteed
-(duties + taxes included). Each quote includes plan, ETA, route classification,
-allowed packaging, and product code (e.g. STANDARD-PICKUP). The legacy
-GET /quote is deprecated.
+#### MCP servers (1)
 
-- **Human URL:** [https://developers.sendle.com/reference/getproducts](https://developers.sendle.com/reference/getproducts)
-- **Base URL:** `https://api.sendle.com/api`
+Model Context Protocol servers that expose the API to agents.
 
-#### Tags
+- [sendle-mcp.yml](https://apis.io/servers/sendle/sendle-mcp-yml/)
 
-- Quoting
-- Products
-- Pricing
+#### Agentic access (1)
 
-#### Properties
+Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Documentation](https://developers.sendle.com/reference/getproducts)
-- [Documentation](https://developers.sendle.com/reference/postproducts)
-- [Documentation](https://developers.sendle.com/reference/getquote)
-- [OpenAPI](openapi/sendle-products-api-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/sendle-products-api.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/sendle-products-api.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+- [Sendle Agentic Access](https://apis.io/agentic-access/sendle/sendle-agentic-access/)
 
-### Sendle Tracking API
+#### JSON Schema (5)
 
-Retrieve all tracking events for a parcel by Sendle reference, or subscribe a
-parcel to webhook tracking updates. Webhooks deliver per-event JSON payloads
-to the account-level callback URL configured in the Sendle dashboard. Polling
-is rate-limited to 10 req/sec/IP; Sendle recommends webhooks over polling.
+The data models the API reads and writes.
 
-- **Human URL:** [https://developers.sendle.com/reference/trackparcel](https://developers.sendle.com/reference/trackparcel)
-- **Base URL:** `https://api.sendle.com/api`
+- [Manifest](https://apis.io/schemas/sendle/sendle-manifest/)
+- [Sendle Order](https://apis.io/schemas/sendle/sendle-order/)
+- [ProductQuote](https://apis.io/schemas/sendle/sendle-product-quote/)
+- [ProductsRequest](https://apis.io/schemas/sendle/sendle-products-request/)
+- [Sendle Tracking Event](https://apis.io/schemas/sendle/sendle-tracking-event/)
 
-#### Tags
+#### JSON-LD (1)
 
-- Tracking
-- Webhooks
-- Events
+Linked-data contexts for the provider's vocabulary.
 
-#### Properties
+- [Sendle Context](https://apis.io/jsonld/sendle/sendle-context/)
 
-- [Documentation](https://developers.sendle.com/reference/trackparcel)
-- [Documentation](https://developers.sendle.com/reference/subscribetotrackingevents)
-- [Documentation](https://developers.sendle.com/reference/unsubscribetotrackingevents)
-- [Documentation](https://developers.sendle.com/reference/tracking-webhooks)
-- [OpenAPI](openapi/sendle-tracking-api-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/sendle-tracking-api.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/sendle-tracking-api.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-- [AsyncAPI](asyncapi/sendle-tracking-asyncapi.yml) — [AsyncAPI Specification](https://www.asyncapi.com/docs/reference/specification/latest)
-- [JSON Schema](json-schema/sendle-tracking-event-schema.json) — [JSON Schema](https://json-schema.org/specification)
+#### Vocabulary (1)
 
-### Sendle Shipping Manifests API
+The provider's domain terms, defined.
 
-Create, list, download (PDF), and inspect USPS SCAN Form shipping manifests so
-a driver can pick up many US Domestic Sendle orders with a single barcode scan.
-Orders must be created the same day as the manifest; manifests are immutable
-once created.
+- [Sendle Shipping Vocabulary](https://apis.io/vocabularies/sendle/sendle-vocabulary/)
 
-- **Human URL:** [https://developers.sendle.com/reference/createshippingmanifest](https://developers.sendle.com/reference/createshippingmanifest)
-- **Base URL:** `https://api.sendle.com/api`
+#### Examples (3)
 
-#### Tags
+Example requests and responses.
 
-- Manifests
-- USPS
-- SCAN Form
-- US Domestic
+- [Sendle Create Order Example](https://apis.io/examples/sendle/sendle-create-order-example/)
+- [Sendle Track Parcel Example](https://apis.io/examples/sendle/sendle-track-parcel-example/)
+- [Sendle Tracking Webhook Example](https://apis.io/examples/sendle/sendle-tracking-webhook-example/)
 
-#### Properties
+#### Collections (11)
 
-- [Documentation](https://developers.sendle.com/reference/createshippingmanifest)
-- [Documentation](https://developers.sendle.com/reference/getshippingmanifests)
-- [Documentation](https://developers.sendle.com/reference/downloadshippingmanifest)
-- [Documentation](https://developers.sendle.com/reference/getshippingmanifeststatus)
-- [OpenAPI](openapi/sendle-manifests-api-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/sendle-manifests-api.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/sendle-manifests-api.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+Postman and Open Collection request collections.
 
-### Sendle Ping API
+- [Sendle Shipping Manifests API](https://apis.io/collections/sendle/open-sendle-manifests-api/)
+- [Sendle Shipping Manifests Orders API](https://apis.io/collections/sendle/open-sendle-orders-api/)
+- [Sendle Ping API](https://apis.io/collections/sendle/open-sendle-ping-api/)
+- [Sendle Shipping Manifests Products API](https://apis.io/collections/sendle/open-sendle-products-api/)
+- [Sendle Shipping Manifests Tracking API](https://apis.io/collections/sendle/open-sendle-tracking-api/)
+- [Sendle Shipping Manifests Utility API](https://apis.io/collections/sendle/open-sendle-utility-api/)
+- [Sendle Shipping Manifests API](https://apis.io/collections/sendle/postman-sendle-manifests-api/)
+- [Sendle Shipping Manifests Orders API](https://apis.io/collections/sendle/postman-sendle-orders-api/)
+- [Sendle Shipping Manifests Products API](https://apis.io/collections/sendle/postman-sendle-products-api/)
+- [Sendle Shipping Manifests Tracking API](https://apis.io/collections/sendle/postman-sendle-tracking-api/)
+- [Sendle Shipping Manifests Utility API](https://apis.io/collections/sendle/postman-sendle-utility-api/)
 
-Cheap connectivity and credential test endpoint. Verifies that Sendle ID / API
-Key are correctly configured and that idempotency keys are being applied,
-without booking any real shipments.
+#### Overlays (5)
 
-- **Human URL:** [https://developers.sendle.com/reference/ping](https://developers.sendle.com/reference/ping)
-- **Base URL:** `https://api.sendle.com/api`
+OpenAPI overlays, including conversational phrasing for each operation.
 
-#### Tags
+- [Sendle Manifests Overlay](https://apis.io/overlays/sendle/sendle-manifests-overlay/)
+- [Sendle Orders Overlay](https://apis.io/overlays/sendle/sendle-orders-overlay/)
+- [Sendle Products Overlay](https://apis.io/overlays/sendle/sendle-products-overlay/)
+- [Sendle Tracking Overlay](https://apis.io/overlays/sendle/sendle-tracking-overlay/)
+- [Sendle Utility Overlay](https://apis.io/overlays/sendle/sendle-utility-overlay/)
 
-- Utility
-- Health Check
+#### Governance rules (3)
 
-#### Properties
+Spectral rulesets for the provider's contracts.
 
-- [Documentation](https://developers.sendle.com/reference/ping)
-- [OpenAPI](openapi/sendle-ping-api-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/sendle-ping-api.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/sendle-ping-api.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+- [Sendle — asyncapi rules](https://apis.io/rules/sendle/sendle-asyncapi-spectral-rules/)
+- [Sendle — jsonschema rules](https://apis.io/rules/sendle/sendle-jsonschema-spectral-rules/)
+- [Sendle API Rules](https://apis.io/rules/sendle/sendle-rules/)
 
-## Common Properties
+#### Security (2)
+
+Authentication, trust centre, and vulnerability disclosure.
+
+- [Sendle Authentication](https://apis.io/security/sendle/sendle-authentication/)
+- [Sendle Domain Security](https://apis.io/security/sendle/sendle-domain-security/)
+
+#### Plans and pricing (1)
+
+Published plans, tiers and prices.
+
+- [Sendle Plans Pricing](https://apis.io/plans/sendle/sendle-plans-pricing/)
+
+#### Rate limits (1)
+
+Published request limits.
+
+- [Sendle Rate Limits](https://apis.io/rate-limits/sendle/sendle-rate-limits/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [Sendle Finops](https://apis.io/finops/sendle/sendle-finops/)
+
+## Where to find this API
+
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
 - [Website](https://www.sendle.com)
-- [Portal](https://developers.sendle.com)
-- [Documentation](https://developers.sendle.com/llms.txt)
-- [Authentication](https://developers.sendle.com/reference/authentication)
-- [Onboarding](https://developers.sendle.com/reference/getting-your-api-key)
-- [Sandbox](https://developers.sendle.com/reference/sendles-sandbox-server)
-- [Guide](https://developers.sendle.com/docs/integration-best-practices)
-- [Guide](https://developers.sendle.com/docs/regional-api-differences)
-- [Partnerships](https://developers.sendle.com/docs/becoming-a-partner)
-- [Changelog](https://developers.sendle.com/changelog)
-- [Status Page](https://status.sendle.com)
-- [Git Hub](https://github.com/sendle)
-- [LinkedIn](https://www.linkedin.com/company/sendle)
-- [Pricing](https://try.sendle.com/en-us/pricing)
-- [Plans](plans/sendle-plans-pricing.yml)
-- [Rate Limits](rate-limits/sendle-rate-limits.yml)
-- [Fin Ops](finops/sendle-finops.yml)
-- [Vocabulary](vocabulary/sendle-vocabulary.yml)
-- [Support](mailto:api@sendle.com)
 
-## Maintainers
+## API Evangelist rating
 
-**FN:** Kin Lane
-**Email:** info@apievangelist.com
+**Not rated** — this company is recorded as acquired or rebranded, so no score is published. If it is in fact operating, say so on this repository and it will be re-profiled.
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for Sendle: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/sendle/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
