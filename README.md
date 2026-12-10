@@ -167,14 +167,19 @@ Postman and Open Collection request collections.
 - [Sendle Shipping Manifests Tracking API](https://apis.io/collections/sendle/postman-sendle-tracking-api/)
 - [Sendle Shipping Manifests Utility API](https://apis.io/collections/sendle/postman-sendle-utility-api/)
 
-#### Overlays (5)
+#### Overlays (10)
 
 OpenAPI overlays, including conversational phrasing for each operation.
 
+- [Sendle Manifests Api Phrasing Overlay](https://apis.io/overlays/sendle/sendle-manifests-api-phrasing-overlay/)
 - [Sendle Manifests Overlay](https://apis.io/overlays/sendle/sendle-manifests-overlay/)
+- [Sendle Orders Api Phrasing Overlay](https://apis.io/overlays/sendle/sendle-orders-api-phrasing-overlay/)
 - [Sendle Orders Overlay](https://apis.io/overlays/sendle/sendle-orders-overlay/)
+- [Sendle Products Api Phrasing Overlay](https://apis.io/overlays/sendle/sendle-products-api-phrasing-overlay/)
 - [Sendle Products Overlay](https://apis.io/overlays/sendle/sendle-products-overlay/)
+- [Sendle Tracking Api Phrasing Overlay](https://apis.io/overlays/sendle/sendle-tracking-api-phrasing-overlay/)
 - [Sendle Tracking Overlay](https://apis.io/overlays/sendle/sendle-tracking-overlay/)
+- [Sendle Utility Api Phrasing Overlay](https://apis.io/overlays/sendle/sendle-utility-api-phrasing-overlay/)
 - [Sendle Utility Overlay](https://apis.io/overlays/sendle/sendle-utility-overlay/)
 
 #### Governance rules (3)
@@ -215,6 +220,7 @@ What the API costs to run, by operation.
 Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
 - [Website](https://www.sendle.com)
+- [Status](https://status.sendle.com)
 
 ## API Evangelist rating
 
