@@ -220,6 +220,9 @@ What the API costs to run, by operation.
 Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
 - [Website](https://www.sendle.com)
+- [Documentation](https://developers.sendle.com/)
+- [Terms of service](https://www.sendle.com/terms)
+- [Privacy policy](https://www.sendle.com/privacy)
 - [Status](https://status.sendle.com)
 
 ## API Evangelist rating
